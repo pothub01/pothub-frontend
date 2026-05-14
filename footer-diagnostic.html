@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Footer Diagnostic - PotHub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 20px; }
+    .test-box { border: 2px solid; padding: 10px; margin: 10px 0; }
+    .exists { border-color: green; background: #e8f5e9; }
+    .missing { border-color: red; background: #ffebee; }
+    pre { background: #f5f5f5; padding: 10px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>Footer Diagnostic</h1>
+  <p>This page tests if the footer HTML and CSS are working correctly.</p>
+
+  <div id="results"></div>
+
+  <hr>
+  <h2>Actual Footer Rendered Below:</h2>
+  <div id="footer-wrapper">
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="logo">PotHub</a>
+            <p>Premium plant pots and indoor gardening accessories for the modern minimalist lifestyle.</p>
+            <div class="social-links">
+              <a href="#" aria-label="Instagram">IG</a>
+              <a href="#" aria-label="Twitter">TW</a>
+              <a href="#" aria-label="Pinterest">PI</a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h4>Shop</h4>
+            <a href="shop.html">All Products</a>
+            <a href="collections.html">Collections</a>
+            <a href="shop.html?filter=bestseller">Bestsellers</a>
+            <a href="shop.html?filter=new">New Arrivals</a>
+          </div>
+          <div class="footer-column">
+            <h4>Company</h4>
+            <a href="about.html">About Us</a>
+            <a href="about.html#sustainability">Sustainability</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact</a>
+          </div>
+          <div class="footer-column">
+            <h4>Support</h4>
+            <a href="faq.html">FAQ</a>
+            <a href="faq.html#shipping">Shipping</a>
+            <a href="faq.html#returns">Returns</a>
+            <a href="contact.html">Help Center</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div>&copy; 2026 PotHub. All rights reserved.</div>
+          <div style="display:flex;gap:24px;">
+            <a href="#" style="color:inherit;">Privacy Policy</a>
+            <a href="#" style="color:inherit;">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function check() {
+      const results = document.getElementById('results');
+      const footer = document.querySelector('.footer');
+      const grid = document.querySelector('.footer-grid');
+      const brand = document.querySelector('.footer-brand');
+      const columns = document.querySelectorAll('.footer-column');
+      const bottom = document.querySelector('.footer-bottom');
+
+      let html = '';
+
+      // Check each element
+      const checks = [
+        { name: 'footer', el: footer },
+        { name: 'footer-grid', el: grid },
+        { name: 'footer-brand', el: brand },
+        { name: 'footer-column (count)', el: columns, count: true },
+        { name: 'footer-bottom', el: bottom },
+      ];
+
+      checks.forEach(check => {
+        if (check.count) {
+          const count = check.el.length;
+          const cls = count === 3 ? 'exists' : 'missing';
+          html += `<div class="test-box ${cls}"><strong>${check.name}:</strong> ${count} found (expected 3)</div>`;
+        } else {
+          const exists = check.el !== null;
+          const cls = exists ? 'exists' : 'missing';
+          html += `<div class="test-box ${cls}"><strong>${check.name}:</strong> ${exists ? 'FOUND' : 'MISSING'}</div>`;
+
+          if (exists && check.name === 'footer-grid') {
+            const style = window.getComputedStyle(check.el);
+            html += `<pre>display: ${style.display}
+grid-template-columns: ${style.gridTemplateColumns}
+visibility: ${style.visibility}
+</pre>`;
+          }
+
+          if (exists && check.name === 'footer-column') {
+            // Check first column styles
+            const col = document.querySelector('.footer-column');
+            const style = window.getComputedStyle(col);
+            html += `<pre>display: ${style.display}
+visibility: ${style.visibility}
+width: ${style.width}
+</pre>`;
+          }
+        }
+      });
+
+      // Check for any console errors
+      html += `<div class="test-box"><strong>User Agent:</strong> ${navigator.userAgent}</div>`;
+      html += `<div class="test-box"><strong>Screen Width:</strong> ${window.innerWidth}px</div>`;
+
+      results.innerHTML = html;
+    }
+
+    // Run check after CSS loads
+    window.onload = check;
+  </script>
+</body>
+</html>
